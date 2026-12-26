@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Routine sommeil</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Application en français pour suivre et améliorer le sommeil d'un bébé ou d'un jeune enfant. Cadran de la journée selon l'âge corrigé, minuteurs d'endormissement, journal, fiches explicatives et réponses aux problèmes courants. Couleurs pêche et bleu nuit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd8c7,#0f242e);--card:light-dark(#fff,#19343f);--ink:light-dark(#12323f,#f6e6dc);--soft:light-dark(#4b6570,#b3c5cb);--night:light-dark(#17465a,#07161d);--hot:light-dark(#c93a1c,#ff8a6b);--onhot:light-dark(#fff,#2a0d04);--nap:light-dark(#2f7f97,#5fb3ca);--line:light-dark(#e5d3ca,#355260);--day:light-dark(#fff1e4,#27495a);--tint:light-dark(#fff1ea,#214350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.big{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0 0 10px;max-width:68ch}ul,ol{margin:0 0 10px;padding-left:1.3em}li{margin-bottom:5px}
+a{color:var(--hot)}[hidden]{display:none!important}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+header b{font:600 20px Fredoka,sans-serif}
+main{max-width:1240px;margin:auto;padding:6px max(4vw,16px) 40px}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+.card{background:var(--card);border-radius:24px;padding:22px;margin-bottom:20px}
+.grid>.card,.two .card:last-child{margin-bottom:0}
+.dark{background:var(--night);color:#fbeee6}.dark .soft{color:#c4d6dc}
+.soft{color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:700 16px "Nunito Sans",sans-serif;min-height:46px;padding:10px 18px;border:0;border-radius:23px;background:var(--tint);color:var(--ink);cursor:pointer}
+button.p{background:var(--hot);color:var(--onhot)}button.on{background:var(--night);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:4px;font:16px "Nunito Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;margin:0;accent-color:var(--hot)}input[type=range]{padding:0;border:0;background:none;accent-color:var(--hot)}
+.check{display:flex;gap:12px;align-items:center;font-weight:400;font-size:16px;padding:6px 0;margin:0;min-height:44px}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--night);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:150px;background:none;color:#c4d6dc;border-radius:18px;padding:6px 2px;font-size:13px;display:grid;justify-items:center;gap:2px}
+nav button.on{background:#fbeee6;color:#12323f}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dial{display:block;width:100%;max-width:520px;margin:auto}#dial text{font-family:Fredoka,sans-serif;font-weight:500}
+.steps{list-style:none;padding:0;margin:0}.steps li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:9px 10px;border-radius:14px;margin:0}.steps b{font-family:Fredoka,sans-serif;font-size:17px}
+.steps .now{background:var(--hot);color:var(--onhot)}.steps .sl b{color:var(--nap)}.steps .now b{color:inherit}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.fig .big{font-size:24px;margin:0}
+.time{font:600 clamp(52px,12vw,84px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;margin:10px 0}
+.bar{height:16px;border-radius:8px;background:var(--day);position:relative;overflow:hidden}.bar i{position:absolute;inset-block:0;background:var(--nap);border-radius:3px}
+.dayrow{display:grid;grid-template-columns:82px 1fr 58px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.ent{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}.ent button{padding:6px 12px;min-height:44px;font-size:14px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:46px}
+.phase{display:flex;height:120px;align-items:flex-end;gap:3px}.phase div{flex:1;background:var(--nap);border-radius:10px 10px 0 0}
+.lab{display:flex;gap:3px;font-size:13px;line-height:1.25;text-align:center}.lab span{flex:1}
+.bucket{width:150px;height:140px;border:6px solid var(--ink);border-top:0;border-radius:0 0 34px 34px;position:relative;overflow:hidden;flex:none}.bucket i{position:absolute;inset:auto 0 0;background:var(--nap)}
+.warn{background:var(--tint);border-radius:16px;padding:14px 16px;margin:12px 0}.warn p:last-child{margin:0}
+#toast{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:max-content;max-width:94vw}#toast button{min-height:44px;padding:6px 12px}
+@media(min-width:900px){body{padding-bottom:20px}main{padding-top:26px}nav{position:sticky;inset:0 0 auto;padding:8px}nav button{display:flex;justify-content:center;align-items:center;gap:8px;max-width:190px;font-size:16px}#toast{bottom:24px}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.card{padding:18px 16px}nav button{font-size:13px;letter-spacing:-.03em}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><b>Routine sommeil</b><button data-a="theme" id="themeBtn">Affichage : auto</button></header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"><p>Chargement…</p></main>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ---------- Données ---------- */
+// n: sieste [début, fin, libellé] ; m: autres repères [heure, libellé] ; bed: coucher
+// bt : écart max (h) entre fin de la grande sieste et coucher sans petite sieste
+const B=[
+{k:"0-6 semaines",wk:0,wake:[45,75],naps:"4 à 5",tot:[16,18],nightF:"2 à 3 selon l'heure du coucher",long:"2 à 4 h",bedT:"suit celui des parents",
+ tip:"Pas d'horaire à cet âge : suivez les temps d'éveil et l'appétit de bébé. Lumière et vie le jour, calme et obscurité la nuit l'aident à distinguer les deux. Il est trop tôt pour s'inquiéter des « mauvaises habitudes ».",n:[],m:[]},
+{k:"6-9 semaines",wk:6,wake:[75,105],naps:"4",tot:[15,16],nightF:"2",long:"3 à 6 h",bedT:"19 h-20 h",
+ tip:"Le rythme jour-nuit se met en place. Commencez un rituel, une sieste par jour au lit dans le noir (deux dès 8 semaines), et avancez le coucher petit à petit.",
+ n:[["8:30","9:30","Sieste 1, au lit"],["11:00","12:30","Sieste 2, au lit"],["14:00","15:30","Sieste 3, en balade"],["17:00","18:00","Sieste 4, en balade"]],m:[["7:00","Lever et lait"],["9:30","Lait"],["12:30","Lait"],["15:30","Lait"],["18:00","Lait"]],bed:"19:30"},
+{k:"9-12 semaines",wk:9,wake:[90,105],naps:"3 à 4",tot:[15,16],nightF:"2",long:"4 à 8 h",bedT:"18 h-19 h",
+ tip:"Bébé réagit mieux à un rythme régulier. Toutes les siestes à la maison se font dans le noir, avec le même rituel et la même méthode que le soir.",
+ n:[["8:30","10:00","Sieste 1, au lit"],["11:30","13:30","Sieste 2, au lit"],["15:30","17:00","Sieste 3, en balade"]],m:[["7:00","Lever et lait"],["10:00","Lait"],["13:30","Lait"],["17:00","Lait"]],bed:"18:30"},
+{k:"12-16 semaines",wk:12,wake:[90,120],naps:"3",tot:[14,15],nightF:"1 à 2",long:"4 à 8 h",bedT:"18 h-19 h",
+ tip:"Les journées deviennent prévisibles. Posez bébé de plus en plus éveillé dans son lit pour qu'il fasse le dernier pas seul.",
+ n:[["9:00","10:30","Sieste 1, au lit"],["12:00","14:00","Sieste 2, au lit"],["16:00","17:00","Sieste 3, en balade"]],m:[["7:00","Lever et lait"],["10:30","Lait"],["14:00","Lait"],["17:00","Lait"],["22:30","Tétée ou biberon de rêve, facultatif"]],bed:"18:30"},
+{k:"4 mois",mo:4,wake:[120,150],naps:"3",tot:[14,15.5],nightF:"1 à 2, espacées de 4 h",long:"nuit d'environ 12 h avec réveils",bedT:"18 h 30",bt:3.5,
+ tip:"L'âge de la fameuse régression : siestes et nuits difficiles sont courantes. Allongez l'éveil de quelques minutes par jour jusqu'à 2 h. Troisième sieste courte, terminée à 17 h.",
+ n:[["9:00","10:00","Sieste du matin, 1 h max"],["12:15","14:15","Grande sieste, 1 h 30 à 2 h"],["16:15","16:45","Petite sieste, environ 30 min"]],m:[["7:00","Lever et lait"],["11:00","Lait"],["15:00","Lait"]],bed:"18:30"},
+{k:"5 mois",mo:5,wake:[150,180],naps:"3",tot:[14,15],nightF:"1 au plus, si possible",long:"nuit d'environ 12 h",bedT:"18 h 30-18 h 45",bt:3.5,
+ tip:"Si bébé a très faim pendant la grande sieste, proposez un complément de lait juste avant. La petite sieste raccourcit : 20 à 30 min, finie avant 17 h.",
+ n:[["9:15","10:15","Sieste du matin, 1 h max"],["12:30","14:30","Grande sieste, 1 h 30 à 2 h"],["16:30","16:55","Petite sieste, 20 à 30 min"]],m:[["7:00","Lever et lait"],["11:00","Lait, légumes éventuels"],["15:00","Lait, fruits éventuels"]],bed:"18:45"},
+{k:"6 mois",mo:6,wake:[150,210],naps:"3",tot:[14,15],nightF:"1 au plus, à la demande",long:"nuit d'environ 12 h",bedT:"18 h 30-18 h 45",bt:3.5,
+ tip:"Réveillez bébé après 1 h le matin et 2 h l'après-midi. Plus de repas de rêve : il dérange le sommeil profond.",
+ n:[["9:30","10:30","Sieste du matin, 1 h max"],["12:45","14:45","Grande sieste, 1 h 30 à 2 h"],["16:30","16:50","Petite sieste, 20 min max"]],m:[["7:00","Lever et lait"],["11:00","Repas de légumes, puis lait selon la faim"],["15:00","Fruits, puis lait selon la faim"]],bed:"18:45"},
+{k:"7 mois",mo:7,wake:[150,210],naps:"3, bientôt 2",tot:[14,15],nightF:"0 à 1",long:"nuit d'environ 12 h",bedT:"18 h 30-18 h 45",bt:3.5,
+ tip:"Un jour trois siestes, le lendemain deux : c'est normal pendant la transition. Si la grande sieste se dégrade, limitez celle du matin à 45 min.",
+ n:[["9:30","10:15","Sieste du matin, 45 min"],["13:00","15:00","Grande sieste, 1 h 30 à 2 h"],["16:30","16:45","Petite sieste facultative, 15 min"]],m:[["7:00","Lever et lait"],["11:00","Repas de midi"],["15:00","Fruits"]],bed:"18:45"},
+{k:"8 mois",mo:8,wake:[150,240],naps:"2, parfois 3",tot:[14,15],nightF:"0 à 1",long:"nuit d'environ 12 h",bedT:"18 h 30-19 h",bt:3.5,
+ tip:"La troisième sieste peut disparaître. Pas de sieste avant 9 h 30, pour ne pas encourager les réveils trop matinaux.",
+ n:[["9:30","10:15","Sieste du matin, 45 min max"],["13:15","15:00","Grande sieste, 1 h 30 à 2 h"]],m:[["7:00","Lever et lait"],["11:00","Repas de midi"],["15:00","Fruits"],["17:00","Petit repas du soir, facultatif"]],bed:"18:45"},
+{k:"9-12 mois",mo:9,wake:[150,240],naps:"2",tot:[13,14],nightF:"en général plus nécessaires",long:"nuit complète",bedT:"18 h 30-19 h",bt:3.75,
+ tip:"Évitez une troisième sieste. Environ 3 h d'éveil entre les deux siestes, puis un peu plus de 3 h 30 avant la nuit.",
+ n:[["9:30","10:15","Sieste du matin, 45 min max"],["13:00","15:00","Grande sieste, 1 h 30 à 2 h"]],m:[["7:00","Lever, petit déjeuner et lait"],["11:30","Repas de midi"],["15:00","Goûter"],["17:30","Repas du soir"]],bed:"18:45"},
+{k:"12-15 mois",mo:12,wake:[150,270],naps:"2, parfois 1",tot:[12,14],nightF:"aucune",long:"nuit complète",bedT:"18 h 30-19 h",bt:4,btx:4.5,
+ tip:"Sieste du matin réduite à 30 min si celle de l'après-midi se dégrade. S'il ne s'endort pas en 30 min le matin, passez votre tour et avancez la grande sieste, jamais avant midi.",
+ n:[["9:30","10:00","Sieste du matin, 30 min"],["13:00","15:00","Grande sieste, 1 h 30 à 2 h"]],m:[["7:00","Lever, petit déjeuner et lait"],["10:00","Collation"],["11:30","Repas de midi"],["15:00","Goûter"],["17:30","Repas du soir"]],bed:"19:00"},
+{k:"15-18 mois",mo:15,wake:[270,360],naps:"1, parfois 2",tot:[12,14],nightF:"aucune",long:"nuit complète",bedT:"vers 19 h",bt:4.5,
+ tip:"La sieste du matin peut s'arrêter, sans urgence : certains la gardent jusqu'à 18 mois. Sans elle, avancez la grande sieste vers 12 h 30, et 2 h 30 au plus.",
+ n:[["12:30","14:30","Sieste, 1 h 30 à 2 h"]],m:[["7:00","Lever et petit déjeuner"],["9:30","Sieste du matin facultative, 30 min max"],["10:00","Collation"],["11:30","Repas de midi"],["15:00","Goûter"],["17:30","Repas du soir"]],bed:"19:00"},
+{k:"18-24 mois",mo:18,wake:[270,360],naps:"1",tot:[12,14],nightF:"aucune",long:"nuit complète",bedT:"18 h 30-19 h",bt:4.5,btx:5,
+ tip:"Il refuse la sieste ? C'est une phase. Continuez à la proposer, consolez-le, et ne l'annulez qu'après une heure entière. Pas de sieste avant midi.",
+ n:[["12:30","14:30","Sieste, 1 h 30 à 2 h"]],m:[["7:00","Lever et petit déjeuner"],["9:30","Collation"],["11:30","Repas de midi"],["15:00","Goûter"],["17:30","Repas du soir"]],bed:"19:00"},
+{k:"2-3 ans",mo:24,wake:[300,360],naps:"1",tot:[11,13],nightF:"aucune",long:"nuit complète, 11 h ou plus",bedT:"vers 19 h",bt:5,btx:5.5,noNap:12,
+ tip:"Raccourcissez la sieste vers 1 h 30 s'il s'endort tard le soir. Il n'est prêt à l'abandonner qu'après au moins 10 jours de suite sans s'endormir en une heure.",
+ n:[["12:30","14:00","Sieste, environ 1 h 30"]],m:[["7:00","Lever et petit déjeuner"],["9:30","Collation"],["11:30","Repas de midi"],["15:00","Goûter"],["17:30","Repas du soir"]],bed:"19:00"},
+{k:"3 ans et plus",mo:36,wake:[330,750],naps:"0 à 1",tot:[11,13],nightF:"aucune",long:"nuit complète",bedT:"vers 19 h",bt:5.5,btx:6,noNap:12.5,
+ tip:"Réduisez la sieste quart d'heure par quart d'heure. Les jours sans sieste, couchez-le jusqu'à 1 h plus tôt. Plus de sommeil après 14 h.",
+ n:[["12:30","13:30","Sieste facultative, 1 h max"]],m:[["7:00","Lever et petit déjeuner"],["9:30","Collation"],["11:30","Repas de midi"],["15:00","Goûter"],["17:30","Repas du soir"]],bed:"19:00"}];
+
+const CHECK={
+nb:["La chambre est sombre et entre 18 et 20 °C","Matelas ferme et plat, lit vide : ni tour de lit, ni couverture, ni peluche","Une turbulette à sa taille","Je connais la méthode d'endormissement par cœur","J'ai un plan B si rien ne marche après 30 minutes","La journée commence toujours vers la même heure","Ordre répété : dormir, manger, jouer","Je surveille l'horloge et les signes de fatigue","Je tiens le journal pendant 2 semaines"],
+bb:["Le médecin a écarté une cause médicale (reflux, allergie, douleur, poids)","La chambre est sombre et entre 18 et 20 °C","Bébé dort dans son propre lit, vide, en turbulette","J'ai décidé si la tétine reste ou part","J'ai choisi une seule méthode et je la connais bien","Les autres adultes sont d'accord et feront pareil","Les repas de jour s'espacent vers 4 h","Je sais quoi faire si une sieste rate (onglet Aide)","Je démarre un vendredi soir, sans grand projet le week-end","J'ai organisé la garde des aînés pour ce week-end","La crèche est prévenue","Je tiens le journal pendant 2 semaines"]};
+
+const F=[ // question, réponse, mois min, mois max
+["Il se réveille après 45 minutes de sieste","C'est la durée d'un cycle. Avant 4 mois, ne le levez pas aussitôt : aidez-le à se rendormir avec la méthode. Après 4 mois, concentrez-vous sur la grande sieste et utilisez le calculateur « Sieste trop courte ». Vérifiez aussi le temps d'éveil : trop court ou trop long, il raccourcit la sieste.",0,18],
+["Il ne s'endort pas pour la sieste du matin","Après 60 minutes (30 à partir de 12 mois), annulez et tenez jusqu'à la suivante, un peu avancée. S'il s'endort au dernier moment, laissez-le dormir et décalez la grande sieste.",4,18],
+["Il ne s'endort pas pour la grande sieste","Avant 18 mois : après une heure, sortez-le 30 minutes, proposez à manger et un jeu calme, puis réessayez une heure. Ensuite : proposez-la une heure entière avant d'annuler.",4,48],
+["Toutes les siestes ont été ratées","Rattrapez la journée avec une petite sieste plus tôt ou plus longue si elle existe encore, et un coucher avancé jusqu'à 18 h.",4,36],
+["Il met longtemps à s'endormir sans pleurer","Quelques minutes, c'est normal. Si c'est systématique, il lui faut sans doute un éveil plus long : essayez le programme du mois suivant. Couchez-le un peu avant la fin de l'éveil prévu.",4,36],
+["Il se réveille avant 6 heures","Ne commencez pas la journée avant 6 h, idéalement 6 h 30. Évitez une sieste avant 9 h (9 h 30 dès 8 mois), limitez celle du matin, et vérifiez que le coucher n'est pas trop tardif. Coucher plus tard ne fait en général pas dormir plus tard.",4,48],
+["Il se réveille toutes les 1 à 2 heures la nuit","Vers 4 mois, le sommeil mûrit et bébé cherche à chaque réveil ce qui l'avait endormi. Apprenez-lui à s'endormir seul le soir. Répondez à la faim réelle : à cet âge, 1 à 2 repas de nuit restent normaux.",3,18],
+["Il fait du bruit la nuit : dois-je y aller ?","Grognements, petits gémissements et mouvements font souvent partie du sommeil. Attendez un instant et intervenez s'il pleure vraiment.",0,12],
+["Il est réveillé longtemps la nuit","Avant 6 semaines, c'est normal : restez dans une ambiance sombre et calme. Ensuite, regardez les siestes trop longues, la fatigue accumulée ou des repas de jour insuffisants.",0,12],
+["Il tète pour se rendormir : comment savoir s'il a faim ?","Regardez l'appétit du matin. S'il peut attendre une demi-heure ou laisse un tiers du biberon, le repas de nuit est peut-être une habitude. S'il a grand-faim, gardez-le. Voyez avec le médecin avant de réduire, surtout avant 6 mois.",4,18],
+["Comment réduire un repas de nuit ?","Quand le poids suit bien et que le médecin est d'accord : 30 ml de moins, ou environ 2 minutes de sein de moins, chaque nuit ou une nuit sur deux. Rien ne vous oblige à le faire.",4,18],
+["Il veut téter sans arrêt en fin de journée","Ces tétées groupées sont fréquentes les premières semaines. Répondez-y. Si elles persistent après 6 semaines, essayez un coucher plus tôt : la fatigue peut y contribuer.",0,4],
+["Il ne dort que dans les bras ou l'écharpe","Commencez par la sieste du matin, la plus facile, au lit. Le reste du temps, l'essentiel est qu'il dorme en sécurité. Après 4 mois, visez aussi la grande sieste dans son lit.",0,12],
+["Il ne peut pas dormir sans tétine","Avant 3 mois elle calme très bien. Ensuite, si vous vous levez plusieurs fois par nuit pour la remettre, deux options : l'arrêter d'un coup, jour et nuit (2 à 3 nuits difficiles en général), ou, vers 8 mois, lui apprendre à la remettre. Jours 1-2 : guidez sa main vers la bouche. Jours 3-4 : posez-la dans sa main. Dès le jour 5 : montrez-la-lui.",0,18],
+["Il se met sur le ventre en dormant","Couchez-le toujours sur le dos. S'il sait se retourner seul du dos vers le ventre, vous n'avez pas à le remettre sans cesse. Arrêtez l'emmaillotage dès les premiers essais. Faites-le s'exercer beaucoup le jour.",2,12],
+["Est-ce les dents ou un pic de croissance ?","Si les dents ne le gênent pas le jour, elles expliquent rarement les nuits. Pour un pic de croissance, il a aussi vraiment faim le matin : augmentez d'abord les repas de jour. Demandez au médecin ou au pharmacien avant tout antidouleur.",3,30],
+["Il est malade ou vient d'être vacciné","Mettez l'apprentissage en pause et laissez-le dormir davantage. Reprenez une fois guéri. Fièvre de 38 °C ou plus avant 3 mois : avis médical immédiat.",0,48],
+["Nous avons perdu le rythme (vacances, maladie)","Reprenez simplement le programme et la méthode. Comptez à peu près autant de jours pour revenir qu'il y en a eu de perturbés.",4,48],
+["Il dort mal à la crèche","Donnez un horaire écrit, expliquez ce qui marche, et demandez un coin calme si possible. À la maison, gardez de bonnes conditions pour la grande sieste.",2,30],
+["Comment avancer un coucher de 21 ou 22 heures ?","Soit d'un coup, en le rendormant s'il se réveille comme après une sieste ; soit de 30 minutes chaque soir, en suivant les temps d'éveil le jour.",2,36],
+["Le coucher de 18 h 30 est impossible pour nous","Allongez un peu la dernière sieste et décalez le coucher d'autant. Tâtonnez quelques jours. Autre option : décaler toute la journée s'il se lève vraiment plus tard.",4,18],
+["Il dort bien, mais pas selon le programme","Alors ne changez rien. Les horaires sont des exemples, pas un examen.",0,48],
+["Il dort beaucoup plus que la moyenne","Si les nuits et les matins vont bien, c'est son besoin. Sinon, raccourcissez les siestes. S'il est difficile à réveiller, mou ou mange peu, appelez un médecin.",0,48],
+["Il refuse soudain la sieste ou le coucher","Très fréquent vers 18 mois et 2 ans. Gardez le cadre et consolez. La sieste s'arrête rarement avant 2 ans et demi.",15,48],
+["Il y a un grand frère ou une grande sœur","Respectez surtout les temps d'éveil. Les siestes du matin et de fin de journée peuvent se faire en balade ; gardez la grande sieste au calme.",0,24],
+["Nous avons des jumeaux","Même programme pour les deux : réveillez le second peu après le premier, et groupez les repas, même la nuit.",0,24],
+["Il pleure beaucoup, je suis à bout","Posez bébé sur le dos dans son lit, sortez quelques minutes et appelez quelqu'un. Ne secouez jamais un bébé. Des pleurs inhabituels ou inconsolables justifient un avis médical, et votre épuisement aussi.",0,48]];
+
+/* ---------- Outils ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),p2=n=>String(n).padStart(2,"0");
+const mins=t=>{const[a,b]=t.split(":");return a*60+ +b},hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return`${m/60|0}:${p2(m%60)}`},inp=m=>hm(m).padStart(5,"0");
+const dur=m=>{m=Math.max(0,Math.round(m));return m<60?`${m} min`:`${m/60|0} h${m%60?" "+p2(m%60):""}`},fr=n=>String(n).replace(".",",");
+const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,parseD=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dt=t=>{const d=new Date(t);return`${ymd(d)}T${p2(d.getHours())}:${p2(d.getMinutes())}`},clock=t=>{const d=new Date(t);return`${d.getHours()}:${p2(d.getMinutes())}`};
+const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const KEY="routine-sommeil-1";
+const DEF={tab:"jour",name:"",birth:"",due:"",up:"07:00",log:[],checks:{},theme:"auto",set:null,cry:{day:1,n:0,start:null,cap:true},chair:1,meth:"",bed:{},kg:7,bot:5};
+let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+let saveOk=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}};
+let edit=null,q="",pick=null,undo=null,toastT,rang=false,lastSleep=null,setup=false;
+function age(){ // âge corrigé : compté depuis la date prévue
+  if(!S.birth)return null;const a=parseD(S.due||S.birth),n=new Date();const days=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-a)/864e5);
+  let mo=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();
+  const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();if(n.getDate()<Math.min(a.getDate(),dim))mo--;
+  return{wk:days/7,mo,days}}
+function own(){const a=age();if(!a)return 5;let r=0;B.forEach((b,i)=>{if(b.mo?a.mo>=b.mo:a.wk>=b.wk)r=i});return r}
+const cur=()=>pick??own(),months=()=>{const a=age();return pick==null&&a?a.mo:(B[cur()].mo??Math.floor(B[cur()].wk/4.35))};
+const shift=()=>{const u=Math.max(360,mins(S.up||"7:00"));return u<390?u-390:u>420?u-420:0};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const sorted=()=>[...S.log].sort((a,b)=>a.s-b.s),open=()=>S.log.find(x=>x.t=="dodo"&&!x.e);
+const lastEnd=()=>Math.max(0,...S.log.filter(x=>x.t=="dodo"&&x.e).map(x=>x.e));
+function status(){const o=open();if(o)return{on:1,s:o.s};const l=lastEnd();return l&&Date.now()-l<14*36e5?{on:0,s:l}:null}
+const who=()=>S.name?esc(S.name):"Bébé";
+function toast(msg,acts=""){clearTimeout(toastT);$("toast").innerHTML=`<span>${msg}</span>${acts}`;$("toast").hidden=false;toastT=setTimeout(()=>$("toast").hidden=true,9000)}
+let AC;function beep(){try{AC??=new AudioContext;[0,.35].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=520;g.gain.value=.06;o.connect(g).connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.2)})}catch(e){}try{navigator.vibrate?.([200,100,200])}catch(e){}}
+let WL;async function awake(){try{if((S.set||S.cry.start)&&!document.hidden)WL=await navigator.wakeLock?.request("screen");else{await WL?.release();WL=null}}catch(e){}}
+
+/* ---------- Cadran ---------- */
+const P=(m,r)=>{const a=(m/1440*360+90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};
+function arc(a,b,r,w,c){b=b<=a?b+1440:b;const[x,y]=P(a,r),[X,Y]=P(b,r);return`<path d="M${x} ${y}A${r} ${r} 0 ${b-a>720?1:0} 1 ${X} ${Y}" fill="none" stroke="${c}" stroke-width="${w}"/>`}
+function dial(){const b=B[cur()],o=shift(),up=420+o,bed=b.bed?mins(b.bed)+o:null,n=nowM(),st=pick==null?status():null;
+  let s=`<circle cx="200" cy="200" r="140" fill="none" stroke="var(--day)" stroke-width="46"/>`;
+  if(bed!=null){s+=arc(bed,up,140,46,"var(--night)");b.n.forEach(([x,y])=>s+=arc(mins(x)+o,mins(y)+o,140,34,"var(--nap)"));
+    b.m.slice(1).forEach(([x])=>{const[a,c]=P(mins(x)+o,140);s+=`<circle cx="${a}" cy="${c}" r="5" fill="var(--hot)"/>`});
+    [[up,"Lever"],...b.n.map(x=>[mins(x[0])+o,""]),[bed,"Coucher"]].forEach(([m])=>{const[x,y]=P(m,184);s+=`<text x="${x}" y="${y+5}" font-size="14" text-anchor="middle" fill="var(--ink)">${hm(m)}</text>`})
+  }else s+=arc(1200,420,140,46,"var(--night)");
+  s+=`<path d="M206 325a15 15 0 1 0 8 25 12 12 0 0 1-8-25z" fill="#ffe9b8"/><circle cx="237" cy="333" r="2" fill="#fff"/><circle cx="172" cy="345" r="2" fill="#fff"/>`;
+  const[a,c]=P(n,112),[d,e]=P(n,168);s+=`<path d="M${a} ${c}L${d} ${e}" stroke="var(--hot)" stroke-width="6" stroke-linecap="round"/>`;
+  let l1,l2,l3;
+  if(st){const m=(Date.now()-st.s)/6e4;l1=st.on?"Dort depuis":"Éveillé depuis";l2=dur(m);l3=st.on?`endormi à ${clock(st.s)}`:m>b.wake[1]?"il est temps de dormir":m>=b.wake[0]-15?"préparez le rituel":`sommeil vers ${hm(new Date(st.s).getHours()*60+new Date(st.s).getMinutes()+b.wake[0])}`}
+  else if(bed==null){l1="Temps d'éveil";l2="45-75 min";l3="puis au lit"}
+  else{const nx=[...b.n.map(x=>[mins(x[0])+o,"Prochaine sieste"]),[bed,"Coucher"]].find(x=>x[0]>=n);const isNap=b.n.find(x=>n>=mins(x[0])+o&&n<mins(x[1])+o);
+    if(isNap){l1="Heure de la sieste";l2="→ "+hm(mins(isNap[1])+o);l3="fin prévue"}else if(n<up||!nx){l1="C'est la nuit";l2=hm(up);l3="lever prévu"}else{l1=nx[1];l2=hm(nx[0]);l3="dans "+dur(nx[0]-n)}}
+  s+=`<g text-anchor="middle" fill="var(--ink)"><text x="200" y="170" font-size="17">${l1}</text><text x="200" y="214" font-size="${l2.length>7?32:42}">${l2}</text><text x="200" y="242" font-size="15">${l3}</text></g>`;
+  return`<svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Cadran de 24 heures. ${l1} ${l2}, ${l3}">${s}</svg>`}
+function steps(){const b=B[cur()],o=shift(),n=nowM();if(!b.bed)return`<ol><li>Au réveil, proposez du lait, puis un moment calme ensemble.</li><li>Notez l'heure du réveil : l'éveil dure 45 à 75 min, repas compris.</li><li>Dès les premiers signes (bâillements, regard qui fuit, poings fermés), aidez-le à s'endormir.</li><li>Le jour, ne laissez pas passer un repas en dormant.</li></ol>`;
+  const L=[...b.n.map(x=>[mins(x[0])+o,x[2],mins(x[1])+o]),...b.m.map(x=>[mins(x[0])+o,x[1]]),[mins(b.bed)+o,(b.mo>=36?"":"Lait et ")+(b.mo>=36?"Au lit":"au lit"),1860]].sort((a,c)=>a[0]-c[0]);
+  let c=-1;L.forEach((x,i)=>{if(x[0]<=n)c=i});
+  return`<ol class="steps">${L.map((x,i)=>`<li class="${x[2]?"sl":""} ${i==c?"now":""}"><b>${hm(x[0])}</b><span>${x[1]}${x[2]&&x[2]<1800?` <span>jusqu'à ${hm(x[2])}</span>`:""}</span></li>`).join("")}</ol>`}
+
+/* ---------- Écrans ---------- */
+const form=()=>`<form class="card" id="profil"><h2>${S.birth?"Modifier le profil":"Parlez-moi de bébé"}</h2>
+<label>Prénom (facultatif)<input id="f-name" maxlength="30" value="${esc(S.name)}"></label>
+<label>Date de naissance<input id="f-birth" type="date" max="${ymd(new Date)}" required value="${esc(S.birth)}"></label>
+<label>Date prévue de l'accouchement<input id="f-due" type="date" value="${esc(S.due)}"></label><p class="soft">Elle sert à calculer l'âge corrigé, sur lequel reposent tous les horaires. Vide : je prends la naissance.</p>
+<label>Heure habituelle du lever<input id="f-up" type="time" min="06:00" max="10:00" value="${esc(S.up)}"></label>
+<p class="soft">Tout reste dans ce navigateur, rien n'est envoyé.</p><div class="row"><button class="p">Enregistrer</button>${S.birth?`<button type="button" data-a="setup">Annuler</button>`:""}</div></form>`;
+function bedCalc(){const b=B[cur()];if(!b.bt)return"";const o=shift(),big=b.n.reduce((a,x)=>mins(x[1])-mins(x[0])>=mins(a[1])-mins(a[0])?x:a),e=S.bed.e||inp(mins(big[1])+o),short=b.mo<9;
+  return`<div class="card"><h2>À quelle heure le coucher ?</h2><p class="soft">Il dépend des siestes du jour.</p>
+<label>${short?"Fin de la grande sieste":"Fin de la sieste d'après-midi"}<input id="b-e" type="time" value="${e}" data-c="bed"></label>
+${short?`<label>Fin de la petite sieste (vide s'il n'y en a pas eu)<input id="b-p" type="time" value="${S.bed.p||""}" data-c="bed"></label>`:""}
+${b.noNap?`<label class="check"><input type="checkbox" id="b-n" data-c="bed" ${S.bed.n?"checked":""}>Pas de sieste aujourd'hui</label>`:""}
+<div id="b-out" aria-live="polite">${bedOut(e)}</div></div>`}
+function bedOut(e){const b=B[cur()],p=b.mo<9&&S.bed.p?mins(S.bed.p):0,m=mins(e);let t,why;
+  if(b.noNap&&S.bed.n){t=mins(S.up||"7:00")+b.noNap*60;why=`${fr(b.noNap)} h au plus après le lever`}
+  else if(p>m){t=Math.min(m+240,p+120);why="environ 2 h après la petite sieste, sans dépasser 4 h après la grande"}
+  else{t=m+b.bt*60;why=`${dur(b.bt*60)}${b.btx?` à ${dur(b.btx*60)}`:""} après la sieste`}
+  const f=t<1080;t=Math.max(1080,t);return`<p class="big" style="font-size:34px">Endormi vers ${hm(t)}</p><p>Au lit à ${hm(t-10)}, rituel dès ${hm(t-20)}. ${f?"Jamais avant 18 h.":why[0].toUpperCase()+why.slice(1)+"."}</p>`}
+function jour(){const b=B[cur()],a=age(),st=status();
+  const at=a?(a.days<0?"avant la date prévue":a.mo<4?`${Math.floor(a.wk)} semaines d'âge corrigé`:a.mo<24?`${a.mo} mois d'âge corrigé`:`${a.mo/12|0} ans${a.mo%12?` et ${a.mo%12} mois`:""}`):"exemple à 5 mois";
+  return`<div class="two"><div><h1>La journée de ${S.name?esc(S.name):"bébé"}</h1><p>${at[0].toUpperCase()+at.slice(1)}${pick!=null?`, programme affiché : ${b.k}`:""}</p>
+<div id="dialbox">${dial()}</div>
+<div class="row" style="justify-content:center;margin:10px 0 20px"><button class="p" data-a="sleep">${st?.on?"Il se réveille":"Il s'endort"}</button>${st?"":`<button data-a="woke">Il vient de se réveiller</button>`}<button data-a="feed">Il mange</button></div></div>
+<div>${!S.birth||setup?form():""}<div class="card"><div class="row" style="justify-content:space-between"><h2>Programme</h2>${S.birth&&!setup?`<button data-a="setup">Profil</button>`:""}</div>
+<label>Âge<select id="agesel" data-c="pick">${B.map((x,i)=>`<option value="${i}" ${i==cur()?"selected":""}>${x.k}${a&&i==own()?" (actuel)":""}</option>`).join("")}</select></label><div id="stepbox">${steps()}</div><p class="soft" style="margin-top:10px">Un écart de 30 minutes au lever ne change rien au reste. Les points orange sont les repas.</p></div></div></div>
+<div class="card dark"><div class="fig">${[["Éveil entre deux dodos",b.wake[1]>700?"5 h 30 et plus":`${dur(b.wake[0])} à ${dur(b.wake[1])}`],["Siestes par jour",b.naps],["Sommeil sur 24 h",`${fr(b.tot[0])} à ${fr(b.tot[1])} h`],["Coucher",b.bedT],["Repas de nuit",b.nightF],["Plus longue période de nuit",b.long]].map(x=>`<div><span class="soft">${x[0]}</span><p class="big">${x[1]}</p></div>`).join("")}</div></div>
+<div class="grid"><div class="card"><h2>À retenir à cet âge</h2><p>${b.tip}</p>${a&&a.days<42||b.wk===0?`<div class="warn"><p>Les premières semaines, nourrissez à la demande, jour et nuit. Tant que le poids de naissance n'est pas repris, demandez à la sage-femme ou au médecin combien d'heures bébé peut dormir sans manger.</p></div>`:""}<p class="soft">Ces repères sont des moyennes. Si bébé dort bien et se porte bien autrement, gardez votre rythme.</p></div>${bedCalc()}</div>`}
+
+const chairP=n=>n<4?0:n<7?1:n<10?2:n<13?3:4;
+const CH=[["La chaise est contre le lit","Voix et caresses, sans continuité. C'est vous qui le caressez, pas lui qui s'accroche. Un peu moins de contact chaque nuit."],["La chaise est à mi-chemin","Surtout la voix. Levez-vous seulement s'il est très bouleversé."],["La chaise est devant la porte","Votre présence doit suffire de plus en plus."],["La chaise est dans l'embrasure","Mêmes gestes, encore moins d'aide."],["Vous êtes dans le couloir","Il vous entend sans vous voir. Quelques jours plus tard, il s'endort sans vous."]];
+const chair=()=>{const i=chairP(S.chair),x=[120,205,290,352,420][i];return`<svg viewBox="0 0 470 170" width="100%" role="img" aria-label="${CH[i][0]}"><rect width="350" height="150" rx="14" fill="var(--day)"/><rect x="345" y="35" width="9" height="115" fill="var(--nap)"/><path d="M0 150h470" stroke="var(--ink)" stroke-width="4"/><rect x="14" y="70" width="88" height="70" rx="8" fill="var(--nap)"/><path d="M28 78v54M44 78v54M60 78v54M76 78v54M90 78v54" stroke="var(--card)" stroke-width="4"/><path d="M${x+28} 84v64M${x} 114h28M${x+2} 114v34" stroke="var(--hot)" stroke-width="8" stroke-linecap="round" fill="none"/></svg><h3>${CH[i][0]}</h3><p>${CH[i][1]}</p>`};
+const row=()=>{const d=Math.min(7,S.cry.day),r=d==7?[15,17,19,20]:[0,2,4,6].map(x=>x+1+2*d);return S.cry.cap?r.map(x=>Math.min(10,x)):r};
+const M={
+pupd:["Prendre et reposer","dès 4 mois","Vous restez à côté de lui. Douce, environ 2 semaines. Convient aux bébés calmes ou très éveillés, sauf si votre présence le fait pleurer plus fort.",()=>`<ol><li>Après le rituel, posez-le éveillé mais prêt à dormir. Restez debout à côté.</li><li>S'il pleure, parlez-lui d'abord pendant au moins 1 minute. Ajoutez 1 minute chaque jour.</li><li>S'il s'agite davantage, caressez-le. Arrêtez dès qu'il se calme.</li><li>S'il est inconsolable, prenez-le contre l'épaule, sans marcher ni bercer.</li><li>Dès qu'il est calme, reposez-le encore éveillé et recommencez.</li></ol><p>Après 3 jours, votre voix devrait suffire le plus souvent. Commencez alors à sortir avant qu'il dorme.</p>`],
+chair:["La chaise qui s'éloigne","dès 6 mois","Vous restez, mais un peu plus loin toutes les trois nuits. Plutôt pour les bébés calmes. Environ 2 semaines.",()=>`<label>Nuit <span id="chairn">${S.chair}</span>${S.chair>12?" et suivantes":""}<input id="chair" type="range" min="1" max="13" value="${S.chair}" data-c="chair"></label><div id="chairbox">${chair()}</div><p>À chaque réveil, retournez d'abord à votre place du moment. N'avancez d'étape que si la précédente est acquise. Même méthode pour les siestes.</p>`],
+cry:["Attente progressive","dès 4 mois selon les guides","Vous sortez et revenez le rassurer à intervalles fixes. Rapide, mais il faut supporter des pleurs. Pour les bébés que votre présence excite.",()=>`${months()<6?`<div class="warn"><p>Avant 6 mois, parlez-en d'abord au médecin et préférez une méthode où vous restez présent.</p></div>`:""}<ol><li>Posez-le éveillé après le rituel, puis sortez.</li><li>S'il pleure, lancez le minuteur. S'il s'arrête, remettez-le à zéro.</li><li>À la fin, entrez 1 minute au plus : voix, puis courte caresse. Ressortez même s'il pleure encore.</li><li>Au quatrième passage, s'il est toujours très mal, restez plus longtemps pour le consoler.</li></ol>
+<div class="grid"><label>Jour<select id="cryday" data-c="cryday">${[1,2,3,4,5,6,7].map(d=>`<option ${d==S.cry.day?"selected":""} value="${d}">${d==7?"7 et suivants":d}</option>`).join("")}</select></label><label class="check"><input type="checkbox" id="crycap" data-c="crycap" ${S.cry.cap?"checked":""}>Ne jamais dépasser 10 minutes (conseillé)</label></div><div id="crybox">${cryBox()}</div>
+<p>Vous pouvez garder le même jour deux fois de suite. S'il dort dans votre chambre, restez couché et suivez les mêmes délais. Allez-y tout de suite si le pleur vous paraît anormal.</p>`]};
+function cryBox(){const r=row(),i=Math.min(3,S.cry.n);return`<div class="card dark" style="margin:12px 0"><p>Passage ${S.cry.n+1}, après ${r[i]} min de pleurs. Suite du jour : ${r.join(", ")} min.</p><div class="time" id="crytime">${p2(r[i])}:00</div><p id="crymsg" aria-live="polite">${S.cry.start?"Il pleure, le temps tourne.":"En attente."}</p><div class="row">${S.cry.start?`<button class="p" data-a="crygo">Je suis passé</button><button data-a="crycalm">Il s'est calmé</button>`:`<button class="p" data-a="crystart">Il pleure</button>`}<button data-a="cryend">Il dort</button></div></div>`}
+const lim=()=>months()<4||(months()>=12&&S.lim30)?30:60;
+function dormir(){const mo=months(),nb=mo<4,wk=B[cur()].wk,c=nb?"nb":"bb",L=CHECK[c],done=L.filter((_,i)=>S.checks[c+i]).length;const mm=M[S.meth]&&(S.meth!="chair"||mo>=6)?S.meth:"pupd";
+return`<h1>Endormir bébé</h1><p>Méthodes pour : ${B[cur()].k}. L'âge se change dans Aujourd'hui.</p>
+<div class="two"><div class="card dark"><h2>Minuteur d'endormissement</h2><p>${nb?"Essayez 30 minutes au lit, puis passez au plan B sans culpabiliser. On réessaie au dodo suivant.":"Donnez-lui une heure pour s'endormir à la sieste."}</p><div class="time" id="settime">0:00</div><p id="setmsg" aria-live="polite">${S.set?"C'est parti.":"Lancez-le quand vous posez bébé."}</p><div class="row">${S.set?`<button class="p" data-a="setend">Il dort</button><button data-a="setstop">Arrêter</button>`:`<button class="p" data-a="setgo">Je le pose</button>`}</div>${mo>=12?`<label class="check"><input type="checkbox" id="lim30" data-c="lim30" ${S.lim30?"checked":""}>Sieste du matin : 30 minutes</label>`:""}</div>
+<div class="card"><h2>Le rituel, toujours le même</h2><p>Environ 10 minutes, avant chaque sieste et chaque nuit${nb&&wk<6?". Utile surtout à partir de 6 semaines":""}.</p><ol><li>Quitter le bruit et les jeux pour la chambre.</li><li>Fermer les rideaux ensemble.</li><li>Bruit blanc très doux, si vous en utilisez.</li><li>Changer la couche, mettre la turbulette.</li><li>Une chanson, un câlin.</li><li>Au lit sur le dos, éveillé mais détendu.</li></ol></div></div>
+${nb?`<div class="grid"><div class="card"><h2>${wk<6?"Avant 6 semaines : calmez comme vous voulez":"La méthode, pas à pas"}</h2>${wk<6?`<p>Peau à peau, bras, bercement, marche, succion, petites tapes dans le dos, « chhh » : tout est permis, seul ou combiné. Bébé ne sait pas encore se calmer seul.</p><p>Vous pouvez déjà essayer la méthode ci-dessous de temps en temps, sans pression.</p>`:""}<ol><li>Posez-le doucement, les pieds touchent le matelas avant la tête, sur le dos.</li><li>S'il s'agite, tournez-le sur le côté en gardant les mains sur lui. Tapotez son dos au rythme d'une horloge en faisant « chhh ».</li><li>S'il pleure, continuez environ 1 minute.</li><li>Toujours en pleurs ? Contre l'épaule, à côté du lit : « chhh » et tapes, sans marcher ni bercer.</li><li>Calmé, reposez-le et recommencez.</li><li><b>Remettez-le toujours sur le dos avant de le lâcher.</b></li></ol><p>Retirez la tétine juste avant qu'il dorme, si vous voulez éviter qu'il en dépende. Aidez un peu moins chaque jour.</p></div>
+<div class="card"><h2>Plan B après 30 minutes</h2><p>Bercer, marcher, écharpe, poussette : l'essentiel est d'éviter l'excès de fatigue.</p><h3>On ne laisse pas pleurer un bébé de moins de 4 mois</h3><p>Il a besoin de vous pour se calmer. Si le fait d'être sans cesse pris et reposé l'énerve, attendez 2 ou 3 minutes en restant à côté de lui, main posée.</p></div></div>`
+:`<div class="card"><h2>Choisissez une méthode et tenez-la 2 semaines</h2><div class="row" style="margin:14px 0">${Object.entries(M).map(([k,m])=>`<button data-a="meth" data-v="${k}" class="${k==mm?"on":""}" ${k=="chair"&&mo<6?"disabled title='Dès 6 mois'":""}>${m[0]}</button>`).join("")}</div><h3>${M[mm][0]}, ${M[mm][1]}</h3><p>${M[mm][2]}</p>${M[mm][3]()}
+<details><summary>Et laisser pleurer sans revenir ?</summary><p>L'autrice des guides ne l'applique presque jamais. Elle ne l'envisage qu'à partir de 6 mois, sans repas de nuit, quand les journées sont déjà bien réglées. L'application ne la propose pas comme programme.</p></details>
+<details><summary>Quand et comment commencer</summary><ul><li>Un soir, idéalement un vendredi, puis toutes les siestes à la maison dès le lendemain.</li><li>Même méthode jour et nuit, jusqu'à au moins 6 h du matin. Plus de plan B.</li><li>Changez de méthode seulement de la plus douce vers la plus ferme.</li><li>Les nuits progressent souvent d'abord. Les siestes peuvent reculer, puis celle du matin et enfin la grande s'installent. Un petit retour en arrière la nuit est possible.</li><li>Comptez 2 semaines pour un net progrès, parfois un mois. La grande sieste peut prendre 3 à 4 semaines.</li></ul></details></div>`}
+<div class="card"><h2>Avant de commencer</h2><p>${done} sur ${L.length} prêts</p><div class="grid" style="gap:0 24px">${L.map((x,i)=>`<label class="check"><input type="checkbox" id="ck-${c+i}" data-c="ck" data-v="${c+i}" ${S.checks[c+i]?"checked":""}><span>${x}</span></label>`).join("")}</div></div>`}
+
+function dayStats(d0){const a=+d0,d1=new Date(d0);d1.setDate(d1.getDate()+1);const z=Math.min(+d1,Date.now());let t=0,seg=[];S.log.forEach(x=>{if(x.t!="dodo")return;const s=Math.max(x.s,a),e=Math.min(x.e||Date.now(),z);if(e>s){t+=(e-s)/6e4;seg.push([(s-a)/864e3,(e-s)/864e3])}});return{t,seg}}
+function journal(){const b=B[own()],t0=new Date();t0.setHours(0,0,0,0);const D=[...Array(14)].map((_,i)=>{const d=new Date(t0);d.setDate(d.getDate()-i);return[d,dayStats(d)]}),f=D.slice(1).filter(x=>x[1].t>0),av=f.length?f.reduce((a,x)=>a+x[1].t,0)/f.length:0,L=sorted().reverse(),x=edit&&S.log.find(y=>y.id==edit),n=Date.now();
+return`<h1>Journal</h1>${saveOk?"":`<div class="warn"><p>Ce navigateur refuse d'enregistrer. Copiez vos données avant de fermer.</p></div>`}<div class="two"><div class="card"><h2>Les 14 derniers jours</h2><p>${f.length?`En moyenne ${dur(av)} de sommeil par jour noté, repère ${fr(b.tot[0])} à ${fr(b.tot[1])} h. Un jour noté en partie fait baisser la moyenne.`:"Rien pour l'instant. Touchez « Il s'endort » dans Aujourd'hui, ou ajoutez un moment passé."}</p><div class="dayrow soft"><span></span><span style="display:flex;justify-content:space-between"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></span><span></span></div>${D.map(([d,s])=>`<div class="dayrow"><span>${d.toLocaleDateString("fr-BE",{weekday:"short",day:"numeric",month:"numeric"})}</span><div class="bar">${s.seg.map(g=>`<i style="left:${g[0]}%;width:${Math.max(.4,g[1])}%"></i>`).join("")}</div><b>${s.t?dur(s.t):""}</b></div>`).join("")}</div>
+<form class="card" id="entry"><h2>${x?"Modifier":"Ajouter un moment"}</h2><label>Type<select id="e-t"><option value="dodo">Sommeil</option><option value="repas" ${x?.t=="repas"?"selected":""}>Repas</option></select></label><label>Début<input id="e-s" type="datetime-local" required value="${dt(x?x.s:n-36e5)}"></label><label id="e-ew">Fin du sommeil (vide s'il dort encore)<input id="e-e" type="datetime-local" value="${x?x.e?dt(x.e):"":dt(n)}"></label><label>Note<input id="e-n" maxlength="120" placeholder="Endormi seul, 90 ml, au lit…" value="${esc(x?.n)}"></label><p id="e-err" role="alert" style="color:var(--hot);font-weight:700"></p><div class="row"><button class="p">Enregistrer</button>${x?`<button type="button" data-a="editx">Annuler</button>`:""}</div></form></div>
+<div class="card"><h2>Moments notés</h2>${L.slice(0,60).map(y=>`<div class="ent"><span><b>${y.t=="dodo"?"Sommeil":"Repas"}</b> ${new Date(y.s).toLocaleDateString("fr-BE",{day:"numeric",month:"short"})}, ${clock(y.s)}${y.e?` à ${clock(y.e)} (${dur((y.e-y.s)/6e4)})`:y.t=="dodo"?", en cours":""}${y.n?`<br><span class="soft">${esc(y.n)}</span>`:""}</span><span class="row" style="flex:none"><button data-a="edit" data-v="${esc(y.id)}">Modifier</button><button data-a="del" data-v="${esc(y.id)}">Effacer</button></span></div>`).join("")||"<p>Aucun moment noté.</p>"}${L.length>60?`<p class="soft">Les 60 plus récents sur ${L.length}. La copie contient tout.</p>`:""}
+<div class="row" style="margin-top:14px"><button data-a="copy">Copier le journal</button><button data-a="backup">Sauvegarder dans un fichier</button><label class="btn" style="margin:0">Restaurer<input id="restore" type="file" accept=".json" data-c="restore"></label></div><p class="soft" style="margin-top:10px">Le journal vit dans ce navigateur, sur cet appareil. Une sauvegarde le met à l'abri ou le transfère ailleurs.</p></div>`}
+
+function bucket(v){const h=100-v*.75,[t,d]=v<25?["Le seau déborde","Presque pas de sieste : bébé est surexcité et lutte contre le sommeil."]:v>70?["Le seau est trop vide","Siestes longues ou tardives : pas assez sommeil pour une bonne nuit."]:["Le seau est bien rempli","Des siestes bien dosées : bébé s'endort plus facilement et dort mieux."];return`<div class="row" style="flex-wrap:nowrap;gap:18px"><div class="bucket"><i style="height:${h}%"></i></div><div><h3>${t}</h3><p>${d}</p></div></div>`}
+function milk(){const k=+S.kg||0,r=k<6?150:120,t=Math.min(1000,Math.round(k*r));return k>=2&&k<=12?`<p class="big" style="font-size:32px">Environ ${t} ml par jour</p><p>${S.bot} biberons d'environ ${Math.ceil(t/S.bot/10)*10} ml. Calcul : ${fr(k)} kg × ${r} ml${k*r>1000?", plafonné à 1 litre":""}.</p>`:"<p>Entrez un poids entre 2 et 12 kg.</p>"}
+const DEC=()=>`<div class="card dark"><h2>D'abord, dormir en sécurité</h2><div class="grid"><ul><li>Toujours couché sur le dos, à chaque dodo.</li><li>Un matelas ferme et plat, dans son propre lit.</li><li>Rien d'autre dedans : ni couverture, oreiller, peluche ou tour de lit.</li><li>Votre chambre, mais pas votre lit, au moins 6 mois.</li></ul><ul><li>18 à 20 °C. Touchez la nuque : les mains froides ne disent rien.</li><li>Aucune fumée de tabac.</li><li>Endormi dans le siège auto, le transat ou un nid ? Mettez-le à plat dès que possible.</li><li>Écharpe : visage visible, nez et bouche dégagés.</li></ul></div></div>`;
+function comprendre(){return`<h1>Comprendre son sommeil</h1><p>Six idées suffisent pour savoir quoi faire, même quand la journée déraille.</p>${DEC()}
+<div class="grid"><div class="card"><h2>Un cycle dure 45 minutes</h2><div class="phase" role="img" aria-label="Profondeur du sommeil pendant un cycle"><div style="height:25%"></div><div style="height:60%"></div><div style="height:100%"></div><div style="height:60%"></div><div style="height:25%;background:var(--hot)"></div></div><div class="lab"><span>s'endort<br>0-10</span><span>s'enfonce<br>10-20</span><span>profond<br>20-30</span><span>remonte<br>30-40</span><span>réveil facile<br>vers 45</span></div><p style="margin-top:12px">À la fin de chaque cycle, bébé se réveille presque. S'il sait s'endormir seul, il enchaîne. Les cycles apparaissent vers 6 semaines. La nuit, ils s'allongent à 2 à 4 heures, avec un sommeil plus léger après minuit : c'est là que les réveils se multiplient.</p></div>
+<div class="card"><h2>Il cherche ce qui l'a endormi</h2><p>Endormi au sein, dans les bras ou avec la tétine, il se réveille seul dans son lit, perdu. Il appelle pour retrouver la même chose. On parle d'association de sommeil.</p><p><b>En pratique :</b> le jour, nourrissez-le au réveil plutôt qu'avant de dormir, et posez-le un peu plus éveillé chaque fois. Se rendormir est plus dur que s'endormir : le milieu de nuit progresse en dernier.</p></div>
+<div class="card"><h2>La fatigue remplit un seau</h2><label>Quantité de siestes aujourd'hui<input id="buck" type="range" min="0" max="100" value="50" data-c="buck"></label><div id="buckbox">${bucket(50)}</div><p>Trop fatigué, son corps produit du cortisol, l'hormone de l'éveil. Il a l'air en forme mais dort mal. « Il dormira mieux s'il est épuisé » est faux.</p></div>
+<div class="card"><h2>Certaines heures aident</h2><p>Dès 4 mois, trois créneaux facilitent l'endormissement :</p>${[["9 h-10 h",9,1,"matin"],["12 h-14 h",12,2,"grande sieste"],["18 h-19 h",18,1,"coucher"]].map(x=>`<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>${x[0]}</b><span>${x[3]}</span></div><div class="bar"><i style="left:${(x[1]-6)/14*100}%;width:${x[2]/14*100}%;background:var(--hot)"></i></div></div>`).join("")}<p class="soft">Barres de 6 h à 20 h. Avant 4 mois, suivez plutôt l'éveil et les signes de fatigue. Après, l'horloge est plus fiable : on bâille aussi d'ennui.</p></div>
+<div class="card"><h2>La chambre fait la moitié du travail</h2><ul><li><b>Le noir</b> favorise la mélatonine. Une sieste par jour au noir dès 6 semaines, deux dès 8, toutes celles de la maison dès 4 mois.</li><li><b>Le bruit blanc</b> masque la maison. Loin du lit, très doux. Pour arrêter, baissez-le sur quelques jours.</li><li><b>La turbulette</b> remplace la couverture et signale le dodo. Choisissez l'épaisseur (TOG) d'après l'étiquette et la température.</li><li><b>Nouveau lit ou nouvelle chambre :</b> commencez par les siestes.</li></ul></div>
+<div class="card"><h2>La régression des 4 mois</h2><p>Entre 3 et 5 mois, le sommeil devient plus proche de celui d'un adulte. Un bon dormeur peut soudain se réveiller toutes les 2 heures. Ce changement est définitif : attendre ne suffit pas toujours, apprendre à s'endormir seul aide vraiment.</p><p>Un bébé qui y arrive déjà peut ne presque rien laisser voir.</p></div></div>
+<div class="grid" style="margin-top:20px"><div class="card"><h2>Combien de lait ?</h2><div class="grid" style="gap:0 14px;grid-template-columns:1fr 1fr"><label>Poids (kg)<input id="kg" type="number" inputmode="decimal" min="2" max="12" step="0.1" value="${esc(S.kg)}" data-c="milk"></label><label>Biberons par jour<input id="bot" type="number" inputmode="numeric" min="3" max="10" value="${esc(S.bot)}" data-c="milk"></label></div><div id="milkbox">${milk()}</div><p class="soft">Ordre de grandeur pour un bébé nourri au biberon, avant la diversification. Ne le forcez jamais à finir. Au sein, c'est la courbe de poids qui compte.</p></div>
+<div class="card"><h2>Manger pour bien dormir</h2><ul><li><b>Premières semaines :</b> à la demande. Une fois l'alimentation bien lancée, environ 3 h entre les repas de jour, puis 4 h dès 4 mois.</li><li><b>Diversification :</b> jamais avant 4 mois, souvent entre 5 et 6, avec l'accord du médecin. Il tient sa tête, s'assoit avec appui et s'intéresse au repas.</li><li><b>Au début :</b> une cuillère à midi, légumes puis fruits. Un nouvel aliment à la fois.</li><li><b>Dès 6 mois :</b> ajoutez du fer (viande, poisson, œuf, légumineuses).</li><li><b>Dès 1 an :</b> trois vrais repas, le lait passe au second plan. Dès 18 mois, environ 300 ml par jour au plus.</li></ul></div></div>
+<div class="card" style="margin-top:20px"><h2>Là où je m'écarte des guides</h2><p>Quelques conseils des PDF sont moins prudents que les recommandations médicales courantes. Voici ce que l'application retient.</p><ul><li><b>Bruit blanc :</b> les guides admettent jusqu'à 100 dB pendant les pleurs. C'est trop fort pour ses oreilles. Restez à 50 dB au plus, à 2 mètres au moins.</li><li><b>Emmaillotage :</b> les guides le conseillent, au plus tard jusqu'à 6 mois. Arrêtez-le dès les premiers essais pour se retourner, souvent vers 3 ou 4 mois, et demandez d'abord l'avis d'un professionnel.</li><li><b>Doudou :</b> les guides l'introduisent à 6 mois, tétines accrochées. Gardez le lit vide jusqu'à 12 mois, sans rien attacher à la tétine.</li><li><b>Tétine :</b> elle est associée à un risque plus faible de mort subite. La garder au coucher est un choix valable.</li><li><b>Protéines :</b> les guides citent 25 à 50 g par jour. Les repères européens sont d'environ 10 g entre 6 et 12 mois.</li><li><b>Repas de nuit du nouveau-né :</b> les guides laissent dormir jusqu'à 8 h. Suivez l'avis de votre sage-femme ou médecin.</li></ul><p class="soft">Pour aller plus loin : <a href="https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx" target="_blank" rel="noopener">sommeil sûr (pédiatres américains, AAP)</a>, <a href="https://www.canada.ca/fr/sante-publique/services/publications/vie-saine/sommeil-securitaire-votre-bebe-brochure.html" target="_blank" rel="noopener">brochure Santé publique Canada</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7010188" target="_blank" rel="noopener">protéines (valeurs EFSA)</a>. L'arrêt de l'emmaillotage et l'âge du doudou suivent la prudence habituelle : confirmez avec votre médecin ou l'ONE.</p></div>`}
+
+function faq(){const m=months(),w=plain(q).split(/\s+/).filter(Boolean);const L=F.filter(x=>(w.length?w.every(k=>plain(x[0]+" "+x[1]).includes(k)):m>=x[2]&&m<=x[3]));return L.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("")||"<p>Rien trouvé. Essayez un mot plus simple : sieste, tétine, nuit, matin.</p>"}
+const ext=v=>{v=+v;return!(v>0)?"<p>Indiquez combien de temps il a dormi.</p>":v>=90?"<p><b>Sieste réussie.</b> Levez-le, et réveillez-le de toute façon à 2 h.</p>":`<p class="big" style="font-size:32px">Encore ${90-v} min d'essai</p><p>Laissez-le au lit et utilisez votre méthode. S'il se rendort, laissez-le dormir et recalculez le coucher. Sinon, levez-le après ce délai.</p>`};
+function aide(){return`<h1>Que se passe-t-il ?</h1><div class="two"><div class="card"><label>Chercher un problème<input id="q" type="search" placeholder="sieste, tétine, réveil tôt…" value="${esc(q)}" data-i="q"></label><p class="soft">Sans recherche, vous voyez les situations de l'âge ${B[cur()].k}.</p><div id="faq">${faq()}</div></div>
+<div>${months()>=4&&months()<18?`<div class="card"><h2>Sieste trop courte</h2><p>Pour la grande sieste, visez 90 minutes au lit.</p><label>Il a dormi (minutes)<input id="ext" type="number" inputmode="numeric" min="1" max="180" value="45" data-i="ext"></label><div id="extbox" aria-live="polite">${ext(45)}</div></div>`:""}
+<div class="card dark"><h2>Appelez un médecin si</h2><ul><li>il a 38 °C ou plus avant 3 mois, sans attendre ;</li><li>il est mou, très difficile à réveiller ou respire mal ;</li><li>il refuse de manger ou mouille peu de couches ;</li><li>il vomit beaucoup, prend mal du poids ou semble avoir mal ;</li><li>il ronfle fort ou fait des pauses respiratoires.</li></ul><p class="big" style="font-size:32px">Urgence : 112</p></div>
+<div class="card"><h2>À propos</h2><p>Résumé reformulé, à usage familial, des guides de sommeil de Nathalie, <a href="https://www.snugglesanddreams.com" target="_blank" rel="noopener">Snuggles &amp; Dreams</a>. Elle demande que les guides ne circulent pas hors de votre foyer.</p><p>Information générale, qui ne remplace pas un avis médical.</p></div></div></div>`}
+
+/* ---------- Rendu et actions ---------- */
+const T=[["jour","Aujourd'hui",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],["dormir","Endormir",'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>'],["journal","Journal",'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>'],["comprendre","Comprendre",'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'],["aide","Aide",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.700M12 17v.01"/>']];
+const V={jour,dormir,journal,comprendre,aide};
+function render(top){if(!V[S.tab])S.tab="jour";$("nav").innerHTML=T.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${t[0]==S.tab?"on":""}" ${t[0]==S.tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join("");
+  $("main").innerHTML=V[S.tab]();const r=document.documentElement;S.theme=="auto"?r.removeAttribute("data-theme"):r.dataset.theme=S.theme;$("themeBtn").textContent="Affichage : "+{auto:"auto",light:"jour",dark:"nuit"}[S.theme];if($("e-t"))typeSync();if(top)scrollTo(0,0);tick()}
+const typeSync=()=>$("e-ew").hidden=$("e-t").value!="dodo";
+const go=()=>{save();render()};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const snap=()=>{undo=JSON.stringify(S.log)};
+function startSleep(){if(open())return;snap();const o={id:id(),t:"dodo",s:Date.now(),e:null,n:""};S.log.push(o);lastSleep=[o.id,"s"];toast(`Endormi à ${clock(o.s)}`,adj)}
+const adj=`<button data-a="adj">5 min plus tôt</button><button data-a="undo">Annuler</button>`;
+const A={
+tab(v){S.tab=v;edit=null;save();render(1)},theme(){S.theme={auto:"dark",dark:"light",light:"auto"}[S.theme];go()},setup(){setup=!setup;render()},
+sleep(){const o=open();if(o){snap();o.e=Math.max(Date.now(),o.s+6e4);lastSleep=[o.id,"e"];toast(`Réveillé à ${clock(o.e)}, après ${dur((o.e-o.s)/6e4)}`,adj)}else startSleep();go()},
+woke(){const n=Date.now();snap();S.log.push({id:id(),t:"dodo",s:n-6e4,e:n,n:"Réveil noté, heure d'endormissement inconnue"});toast("Réveil noté",`<button data-a="undo">Annuler</button>`);go()},
+feed(){snap();S.log.push({id:id(),t:"repas",s:Date.now(),e:null,n:""});toast(`Repas noté à ${clock(Date.now())}`,`<button data-a="undo">Annuler</button>`);go()},
+adj(){const o=lastSleep&&S.log.find(x=>x.id==lastSleep[0]);if(!o)return;const f=lastSleep[1],v=o[f]-3e5;const clash=S.log.some(x=>x!==o&&x.t=="dodo"&&x.e&&x.e>v&&x.s<o.s);if(f=="e"&&v<=o.s||f=="s"&&clash)return toast("Impossible de reculer davantage");o[f]=v;save();render();toast(`${f=="s"?"Endormi":"Réveillé"} à ${clock(v)}`,adj)},
+undo(){if(undo){S.log=JSON.parse(undo);undo=null;$("toast").hidden=true;go()}},
+edit(v){edit=v;render();$("entry").scrollIntoView({block:"center"})},editx(){edit=null;render()},
+del(v){snap();S.log=S.log.filter(x=>x.id!=v);if(edit==v)edit=null;go();toast("Moment effacé",`<button data-a="undo">Annuler</button>`)},
+async copy(){const t="Type\tDébut\tFin\tMinutes\tNote\n"+sorted().map(x=>[x.t=="dodo"?"Sommeil":"Repas",dt(x.s).replace("T"," "),x.e?dt(x.e).replace("T"," "):"",x.e?Math.round((x.e-x.s)/6e4):"",x.n||""].join("\t")).join("\n");try{await navigator.clipboard.writeText(t);toast("Journal copié, prêt à coller dans un tableur ou un message")}catch(e){toast("La copie est bloquée par ce navigateur")}},
+backup(){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=`routine-sommeil-${ymd(new Date)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),2e3)},
+meth(v){S.meth=v;S.cry.start=null;S.cry.n=0;go()},
+setgo(){beepInit();S.set=Date.now();rang=false;go();awake()},setstop(){S.set=null;go();awake()},setend(){S.set=null;startSleep();go();awake()},
+crystart(){beepInit();S.cry.start=Date.now();rang=false;go();awake()},crycalm(){S.cry.start=null;go();awake()},crygo(){S.cry.n++;S.cry.start=Date.now();rang=false;go()},cryend(){S.cry.start=null;S.cry.n=0;S.set=null;startSleep();go();awake()}};
+const beepInit=()=>{try{AC??=new AudioContext;AC.resume()}catch(e){}};
+const C={
+pick(e){pick=+e.value==own()?null:+e.value;S.bed={};render()},
+bed(){S.bed={e:$("b-e").value,p:$("b-p")?.value||"",n:$("b-n")?.checked};save();if(S.bed.e)$("b-out").innerHTML=bedOut(S.bed.e)},
+ck(e){S.checks[e.dataset.v]=e.checked;const y=scrollY;go();scrollTo(0,y);$(e.id)?.focus({preventScroll:true})},
+chair(e){S.chair=+e.value;save();$("chairn").textContent=S.chair;$("chairbox").innerHTML=chair()},
+cryday(e){S.cry={...S.cry,day:+e.value,n:0,start:null};go();awake()},crycap(e){S.cry.cap=e.checked;go()},lim30(e){S.lim30=e.checked;save()},
+buck(e){$("buckbox").innerHTML=bucket(+e.value)},milk(){S.kg=+$("kg").value;S.bot=Math.min(10,Math.max(3,Math.round(+$("bot").value)||5));save();$("milkbox").innerHTML=milk()},
+async restore(e){try{const d=JSON.parse(await e.files[0].text());if(!Array.isArray(d.log)||!d.log.every(x=>Number.isFinite(x.s)&&(x.e==null||Number.isFinite(x.e))&&/^(dodo|repas)$/.test(x.t)))throw 0;
+  const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:"";S={...S,name:String(d.name||"").slice(0,30),birth:day(d.birth),due:day(d.due),up:/^\d\d:\d\d$/.test(d.up)?d.up:"07:00",checks:d.checks&&typeof d.checks=="object"?d.checks:{},log:d.log.map(x=>({id:id(),t:x.t,s:x.s,e:x.e??null,n:String(x.n||"").slice(0,120)}))};go();toast("Sauvegarde restaurée")}catch(x){toast("Ce fichier n'est pas une sauvegarde valable")}}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener("change",e=>{const c=e.target.dataset.c;if(c)C[c](e.target);if(e.target.id=="e-t")typeSync()});
+document.addEventListener("input",e=>{const t=e.target;if(["chair","buck","milk"].includes(t.dataset.c)&&t.id!="bot")C[t.dataset.c](t);if(t.id=="q"){q=t.value;$("faq").innerHTML=faq()}if(t.id=="ext")$("extbox").innerHTML=ext(t.value)});
+document.addEventListener("submit",e=>{e.preventDefault();
+  if(e.target.id=="profil"){S.name=$("f-name").value.trim();S.birth=$("f-birth").value;S.due=$("f-due").value;S.up=$("f-up").value||"07:00";S.bed={};pick=null;setup=false;save();render(1);return}
+  const t=$("e-t").value,s=+new Date($("e-s").value),en=t=="dodo"&&$("e-e").value?+new Date($("e-e").value):null,n=Date.now()+6e4,er=m=>$("e-err").textContent=m;
+  if(s>n||en>n)return er("L'heure est dans le futur.");if(en&&en<=s)return er("La fin doit venir après le début.");if(en&&en-s>16*36e5)return er("Plus de 16 heures : vérifiez les dates.");
+  if(t=="dodo"&&S.log.some(x=>x.id!=edit&&x.t=="dodo"&&s<(x.e||n)&&(en||n)>x.s))return er("Ce sommeil en chevauche un autre déjà noté.");
+  snap();const o={id:edit||id(),t,s,e:en,n:$("e-n").value.trim()};S.log=S.log.filter(x=>x.id!=edit).concat(o);edit=null;go();toast("Moment enregistré",`<button data-a="undo">Annuler</button>`)});
+let lastMin=-1;
+function tick(){const n=Date.now();
+  if($("settime")){const s=S.set?(n-S.set)/1e3|0:0;$("settime").textContent=`${s/60|0}:${p2(s%60)}`;if(S.set&&s>=lim()*60){$("setmsg").textContent=months()<4?"30 minutes passées : prenez votre plan B.":`${lim()} minutes passées : voyez Aide pour la suite.`;if(!rang){rang=true;beep()}}}
+  if(S.cry.start){const l=Math.ceil(row()[Math.min(3,S.cry.n)]*60-(n-S.cry.start)/1e3);if($("crytime")){$("crytime").textContent=`${p2(Math.max(0,l)/60|0)}:${p2(Math.max(0,l)%60)}`;if(l<=0)$("crymsg").textContent=S.cry.n>=3?"Entrez, et prenez le temps de bien le consoler.":"Entrez : 1 minute au plus, voix puis caresse."}if(l<=0&&!rang){rang=true;beep()}}
+  const m=nowM();if(m!=lastMin){lastMin=m;if($("dialbox")){$("dialbox").innerHTML=dial();$("stepbox").innerHTML=steps()}}}
+setInterval(tick,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();awake()}});
+render();
+}
+</script>
+</body>
+</html>
