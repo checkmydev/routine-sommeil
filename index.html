@@ -6,6 +6,9 @@
 <title>Routine sommeil</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Application en français pour suivre et améliorer le sommeil d'un bébé ou d'un jeune enfant. Cadran de la journée selon l'âge corrigé, minuteurs d'endormissement, journal, fiches explicatives et réponses aux problèmes courants. Couleurs pêche et bleu nuit.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#ffd8c7"><meta name="apple-mobile-web-app-title" content="Sommeil"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd8c7,#0f242e);--card:light-dark(#fff,#19343f);--ink:light-dark(#12323f,#f6e6dc);--soft:light-dark(#4b6570,#b3c5cb);--night:light-dark(#17465a,#07161d);--hot:light-dark(#c93a1c,#ff8a6b);--onhot:light-dark(#fff,#2a0d04);--nap:light-dark(#2f7f97,#5fb3ca);--line:light-dark(#e5d3ca,#355260);--day:light-dark(#fff1e4,#27495a);--tint:light-dark(#fff1ea,#214350)}
@@ -17,7 +20,7 @@ h1,h2,h3,.big{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;line
 h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
 p{margin:0 0 10px;max-width:68ch}ul,ol{margin:0 0 10px;padding-left:1.3em}li{margin-bottom:5px}
 a{color:var(--hot)}[hidden]{display:none!important}
-header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 14px}
 header b{font:600 20px Fredoka,sans-serif}
 main{max-width:1240px;margin:auto;padding:6px max(4vw,16px) 40px}
 .two{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
@@ -52,13 +55,16 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;
 .warn{background:var(--tint);border-radius:16px;padding:14px 16px;margin:12px 0}.warn p:last-child{margin:0}
 #toast{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:max-content;max-width:94vw}#toast button{min-height:44px;padding:6px 12px}
 @media(min-width:900px){body{padding-bottom:20px}main{padding-top:26px}nav{position:sticky;inset:0 0 auto;padding:8px}nav button{display:flex;justify-content:center;align-items:center;gap:8px;max-width:190px;font-size:16px}#toast{bottom:24px}}
+@media(max-width:600px){header{padding-block:calc(8px + env(safe-area-inset-top)) 6px}header b{font-size:18px;white-space:nowrap}header button{font-size:14px;padding:8px 12px;white-space:nowrap;flex:none}header .row{flex:none}#themeBtn span{display:none}.acts button{flex:1 1 40%}.acts .p{flex-basis:100%;min-height:56px;font-size:18px}.ent{flex-wrap:wrap}h2{font-size:23px}}
+button,.btn,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:400px){.card{padding:18px 16px}nav button{font-size:13px;letter-spacing:-.03em}}
+@media(max-width:400px){.card{padding:18px 16px}nav{padding-inline:2px}nav button{letter-spacing:-.04em;padding-inline:0}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+@media(max-width:350px){nav button{font-size:11.5px}header{gap:6px;padding-inline:12px}header b{font-size:16px}}
 </style>
 </head>
 <body>
-<header><b>Routine sommeil</b><button data-a="theme" id="themeBtn">Affichage : auto</button></header>
+<header><b>Routine sommeil</b><span class="row" style="flex-wrap:nowrap;gap:8px"><button class="p" data-a="install" id="instBtn" hidden>Installer</button><button data-a="theme" id="themeBtn">Affichage : auto</button></span></header>
 <nav id="nav" aria-label="Sections"></nav>
 <main id="main"><p>Chargement…</p></main>
 <div id="toast" role="status" hidden></div>
@@ -220,7 +226,7 @@ function jour(){const b=B[cur()],a=age(),st=status();
   const at=a?(a.days<0?"avant la date prévue":a.mo<4?`${Math.floor(a.wk)} semaines d'âge corrigé`:a.mo<24?`${a.mo} mois d'âge corrigé`:`${a.mo/12|0} ans${a.mo%12?` et ${a.mo%12} mois`:""}`):"exemple à 5 mois";
   return`<div class="two"><div><h1>La journée de ${S.name?esc(S.name):"bébé"}</h1><p>${at[0].toUpperCase()+at.slice(1)}${pick!=null?`, programme affiché : ${b.k}`:""}</p>
 <div id="dialbox">${dial()}</div>
-<div class="row" style="justify-content:center;margin:10px 0 20px"><button class="p" data-a="sleep">${st?.on?"Il se réveille":"Il s'endort"}</button>${st?"":`<button data-a="woke">Il vient de se réveiller</button>`}<button data-a="feed">Il mange</button></div></div>
+${S.birth?"":`<div class="row" style="justify-content:center;margin-top:10px"><button data-a="toform">Entrer l'âge de bébé</button></div>`}<div class="row acts" style="justify-content:center;margin:10px 0 20px"><button class="p" data-a="sleep">${st?.on?"Il se réveille":"Il s'endort"}</button>${st?"":`<button data-a="woke">Il vient de se réveiller</button>`}<button data-a="feed">Il mange</button></div></div>
 <div>${!S.birth||setup?form():""}<div class="card"><div class="row" style="justify-content:space-between"><h2>Programme</h2>${S.birth&&!setup?`<button data-a="setup">Profil</button>`:""}</div>
 <label>Âge<select id="agesel" data-c="pick">${B.map((x,i)=>`<option value="${i}" ${i==cur()?"selected":""}>${x.k}${a&&i==own()?" (actuel)":""}</option>`).join("")}</select></label><div id="stepbox">${steps()}</div><p class="soft" style="margin-top:10px">Un écart de 30 minutes au lever ne change rien au reste. Les points orange sont les repas.</p></div></div></div>
 <div class="card dark"><div class="fig">${[["Éveil entre deux dodos",b.wake[1]>700?"5 h 30 et plus":`${dur(b.wake[0])} à ${dur(b.wake[1])}`],["Siestes par jour",b.naps],["Sommeil sur 24 h",`${fr(b.tot[0])} à ${fr(b.tot[1])} h`],["Coucher",b.bedT],["Repas de nuit",b.nightF],["Plus longue période de nuit",b.long]].map(x=>`<div><span class="soft">${x[0]}</span><p class="big">${x[1]}</p></div>`).join("")}</div></div>
@@ -275,20 +281,23 @@ const ext=v=>{v=+v;return!(v>0)?"<p>Indiquez combien de temps il a dormi.</p>":v
 function aide(){return`<h1>Que se passe-t-il ?</h1><div class="two"><div class="card"><label>Chercher un problème<input id="q" type="search" placeholder="sieste, tétine, réveil tôt…" value="${esc(q)}" data-i="q"></label><p class="soft">Sans recherche, vous voyez les situations de l'âge ${B[cur()].k}.</p><div id="faq">${faq()}</div></div>
 <div>${months()>=4&&months()<18?`<div class="card"><h2>Sieste trop courte</h2><p>Pour la grande sieste, visez 90 minutes au lit.</p><label>Il a dormi (minutes)<input id="ext" type="number" inputmode="numeric" min="1" max="180" value="45" data-i="ext"></label><div id="extbox" aria-live="polite">${ext(45)}</div></div>`:""}
 <div class="card dark"><h2>Appelez un médecin si</h2><ul><li>il a 38 °C ou plus avant 3 mois, sans attendre ;</li><li>il est mou, très difficile à réveiller ou respire mal ;</li><li>il refuse de manger ou mouille peu de couches ;</li><li>il vomit beaucoup, prend mal du poids ou semble avoir mal ;</li><li>il ronfle fort ou fait des pauses respiratoires.</li></ul><p class="big" style="font-size:32px">Urgence : 112</p></div>
+${alone()?"":`<div class="card"><h2>Installer sur le téléphone</h2><p><b>Android :</b> menu ⋮ de Chrome, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p><p><b>iPhone :</b> dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».</p><p>Elle s'ouvre ensuite en plein écran, même sans réseau. Sur iPhone, installez-la avant de remplir le journal : l'appli installée a son propre stockage.</p></div>`}
 <div class="card"><h2>À propos</h2><p>Résumé reformulé, à usage familial, des guides de sommeil de Nathalie, <a href="https://www.snugglesanddreams.com" target="_blank" rel="noopener">Snuggles &amp; Dreams</a>. Elle demande que les guides ne circulent pas hors de votre foyer.</p><p>Information générale, qui ne remplace pas un avis médical.</p></div></div></div>`}
 
 /* ---------- Rendu et actions ---------- */
 const T=[["jour","Aujourd'hui",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],["dormir","Endormir",'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>'],["journal","Journal",'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>'],["comprendre","Comprendre",'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'],["aide","Aide",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.700M12 17v.01"/>']];
 const V={jour,dormir,journal,comprendre,aide};
 function render(top){if(!V[S.tab])S.tab="jour";$("nav").innerHTML=T.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${t[0]==S.tab?"on":""}" ${t[0]==S.tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join("");
-  $("main").innerHTML=V[S.tab]();const r=document.documentElement;S.theme=="auto"?r.removeAttribute("data-theme"):r.dataset.theme=S.theme;$("themeBtn").textContent="Affichage : "+{auto:"auto",light:"jour",dark:"nuit"}[S.theme];if($("e-t"))typeSync();if(top)scrollTo(0,0);tick()}
+  $("main").innerHTML=V[S.tab]();const r=document.documentElement;S.theme=="auto"?r.removeAttribute("data-theme"):r.dataset.theme=S.theme;document.querySelector("meta[name=theme-color]").content=getComputedStyle(document.body).backgroundColor;$("themeBtn").textContent="";$("themeBtn").innerHTML="<span>Affichage : </span>"+{auto:"Auto",light:"Jour",dark:"Nuit"}[S.theme];$("themeBtn").setAttribute("aria-label","Affichage : "+{auto:"automatique",light:"jour",dark:"nuit"}[S.theme]);if($("e-t"))typeSync();if(top)scrollTo(0,0);tick()}
 const typeSync=()=>$("e-ew").hidden=$("e-t").value!="dodo";
 const go=()=>{save();render()};
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const snap=()=>{undo=JSON.stringify(S.log)};
 function startSleep(){if(open())return;snap();const o={id:id(),t:"dodo",s:Date.now(),e:null,n:""};S.log.push(o);lastSleep=[o.id,"s"];toast(`Endormi à ${clock(o.s)}`,adj)}
 const adj=`<button data-a="adj">5 min plus tôt</button><button data-a="undo">Annuler</button>`;
+let inst=null;const alone=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 const A={
+toform(){$("profil").scrollIntoView({block:"start"})},async install(){if(!inst)return;const p=inst;inst=null;$("instBtn").hidden=true;p.prompt();await p.userChoice},
 tab(v){S.tab=v;edit=null;save();render(1)},theme(){S.theme={auto:"dark",dark:"light",light:"auto"}[S.theme];go()},setup(){setup=!setup;render()},
 sleep(){const o=open();if(o){snap();o.e=Math.max(Date.now(),o.s+6e4);lastSleep=[o.id,"e"];toast(`Réveillé à ${clock(o.e)}, après ${dur((o.e-o.s)/6e4)}`,adj)}else startSleep();go()},
 woke(){const n=Date.now();snap();S.log.push({id:id(),t:"dodo",s:n-6e4,e:n,n:"Réveil noté, heure d'endormissement inconnue"});toast("Réveil noté",`<button data-a="undo">Annuler</button>`);go()},
@@ -320,12 +329,15 @@ document.addEventListener("submit",e=>{e.preventDefault();
   const t=$("e-t").value,s=+new Date($("e-s").value),en=t=="dodo"&&$("e-e").value?+new Date($("e-e").value):null,n=Date.now()+6e4,er=m=>$("e-err").textContent=m;
   if(s>n||en>n)return er("L'heure est dans le futur.");if(en&&en<=s)return er("La fin doit venir après le début.");if(en&&en-s>16*36e5)return er("Plus de 16 heures : vérifiez les dates.");
   if(t=="dodo"&&S.log.some(x=>x.id!=edit&&x.t=="dodo"&&s<(x.e||n)&&(en||n)>x.s))return er("Ce sommeil en chevauche un autre déjà noté.");
-  snap();const o={id:edit||id(),t,s,e:en,n:$("e-n").value.trim()};S.log=S.log.filter(x=>x.id!=edit).concat(o);edit=null;go();toast("Moment enregistré",`<button data-a="undo">Annuler</button>`)});
+  navigator.storage?.persist?.().catch(()=>{});snap();const o={id:edit||id(),t,s,e:en,n:$("e-n").value.trim()};S.log=S.log.filter(x=>x.id!=edit).concat(o);edit=null;go();toast("Moment enregistré",`<button data-a="undo">Annuler</button>`)});
 let lastMin=-1;
 function tick(){const n=Date.now();
   if($("settime")){const s=S.set?(n-S.set)/1e3|0:0;$("settime").textContent=`${s/60|0}:${p2(s%60)}`;if(S.set&&s>=lim()*60){$("setmsg").textContent=months()<4?"30 minutes passées : prenez votre plan B.":`${lim()} minutes passées : voyez Aide pour la suite.`;if(!rang){rang=true;beep()}}}
   if(S.cry.start){const l=Math.ceil(row()[Math.min(3,S.cry.n)]*60-(n-S.cry.start)/1e3);if($("crytime")){$("crytime").textContent=`${p2(Math.max(0,l)/60|0)}:${p2(Math.max(0,l)%60)}`;if(l<=0)$("crymsg").textContent=S.cry.n>=3?"Entrez, et prenez le temps de bien le consoler.":"Entrez : 1 minute au plus, voix puis caresse."}if(l<=0&&!rang){rang=true;beep()}}
   const m=nowM();if(m!=lastMin){lastMin=m;if($("dialbox")){$("dialbox").innerHTML=dial();$("stepbox").innerHTML=steps()}}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;$("instBtn").hidden=false});addEventListener("appinstalled",()=>{$("instBtn").hidden=true;toast("Application installée")});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{document.querySelector("meta[name=theme-color]").content=getComputedStyle(document.body).backgroundColor});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 setInterval(tick,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();awake()}});
 render();
 }
